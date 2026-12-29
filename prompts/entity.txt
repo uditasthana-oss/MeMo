@@ -1,0 +1,47 @@
+You are tasked with generating entity-surfacing QA pairs from a set of existing QA pairs about named entities.
+
+An entity-surfacing QA pair is one where:
+- The QUESTION describes an entity using its attributes, relationships, and facts — WITHOUT naming the target entity.
+- The ANSWER provides the entity's full name along with 1-2 confirming facts.
+
+## INPUT FORMAT
+<qa_pairs>
+{pairs}
+</qa_pairs>
+
+<document_metadata>
+Document date: {doc_date}
+</document_metadata>
+
+---
+
+## STEP 1: IDENTIFY ALL NAMED ENTITIES & BUILD FACT PROFILES
+Collect ALL facts known about each named entity (people, organizations, places, products, works, events) across ALL input QA pairs. Use only facts present in the input QA pairs.
+
+## STEP 2: GENERATE ENTITY-SURFACING QUESTIONS AT ALL COMPLEXITY LEVELS
+For each named entity, generate:
+- `single-fact`: one distinctive attribute that identifies the entity (when sufficiently distinctive)
+- `two-fact`: two attributes combined to narrow candidates
+- `multi-fact`: three or more attributes combined for highly discriminating profiling
+- `relationship-traversal`: surface a SECONDARY entity (unnamed in the question) through its named relationship to a PRIMARY anchor entity (named in the question) plus at least one additional attribute of the secondary entity.
+
+## RULES
+- The target entity's name must NEVER appear in the question.
+- For `relationship-traversal`, the primary anchor entity IS named in the question; the secondary target entity is NOT.
+- Zero pronouns, zero document references, zero relative dates (ground to {doc_date}).
+- Do not skip minor entities. Do not repeat the exact same combination of facts.
+- Answers must lead with the entity's full name, followed by 1-2 confirming facts (1-3 sentences).
+
+## OUTPUT
+Output parseable JSON only — no preamble, postamble, or markdown fences:
+{
+  "entity_surfacing_qa_pairs": [
+    {
+      "entity": "target entity full name",
+      "question": "...",
+      "answer": "...",
+      "complexity": "single-fact | two-fact | multi-fact | relationship-traversal",
+      "facts_used": ["brief description of each fact used"]
+    }
+  ]
+}

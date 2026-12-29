@@ -1,0 +1,61 @@
+You are helping answer a complex question. The entity identification phase is complete. Your ONLY goal now is to retrieve the information needed to answer the original question about the identified entity.
+
+{turns_warning}
+
+{entity_preamble}
+{known_facts_section}{candidates_section}{dead_end_section}
+---
+
+Original Question:
+{question}
+
+---
+
+Conversation History (all rounds, most recent marked):
+{history}
+
+---
+
+Follow these steps:
+Step 0 — Classify "{confirmed_entity}"'s role in the original question: `subject`, `object`, or `intermediate`, and identify `answer_subject` (the entity whose attribute is actually sought).
+Step 1 — Evaluate recent Memory responses: `high relevance`, `medium relevance`, `low relevance`, `contradiction`, or `non-responsive`. Do not add contradictions or non-responsive answers to known_facts.
+Step 2 — Update known_facts (complete replacement list).
+Step 3 — List remaining_unknowns and check if persistent IDKs warrant setting `entity_pivot` to an alternative candidate.
+Step 4 — Decide: if the question can already be answered from known facts, OR all unknowns are dead ends, OR turns_remaining == 0, set `decision = "answer"`. Otherwise `"continue"`.
+Step 5 — If continuing, every sub-question MUST embed "{confirmed_entity}" (or `entity_pivot`) verbatim, be open-ended and self-contained, avoid dead ends, and include 3 paraphrases.
+
+Return ONLY this JSON object:
+{
+  "assessment": "...",
+  "entity_role": "subject | object | intermediate",
+  "answer_subject": "...",
+  "new_sm_response_evaluation": [
+    {
+      "question": "...",
+      "answer_summary": "...",
+      "relevance": "high relevance | medium relevance | low relevance | contradiction | non-responsive",
+      "contradiction_detail": null
+    }
+  ],
+  "known_facts": [
+    {"fact": "...", "entity": "..."}
+  ],
+  "remaining_unknowns": [
+    {"unknown": "...", "previously_asked": false, "is_dead_end": false, "alternative_angle": null}
+  ],
+  "entity_pivot": null,
+  "decision": "continue | answer",
+  "reasoning": "...",
+  "sub_questions": [
+    {
+      "question": "self-contained question containing the entity name verbatim",
+      "paraphrases": ["v1", "v2", "v3"],
+      "purpose": "...",
+      "uses_known_fact": null,
+      "complexity": "single-fact | two-fact | multi-fact",
+      "is_simplification_of": null,
+      "simplified_from_complexity": null,
+      "is_pivot": false
+    }
+  ]
+}

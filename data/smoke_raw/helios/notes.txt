@@ -1,0 +1,8 @@
+title: Helios Field Notes
+author: Marcus Lind
+date: 2025-06-10
+
+During the June 2025 Svalbard field trial, Helios achieved 94.2 percent uptime across thirty days.
+Marcus Lind coordinated field testing for Northstar Energy.
+GridPulse's thermal modeling dataset reduced battery derating during sub-zero nights by 18 percent.
+In 2023, Marcus Lind also co-founded Aurora Sensors in Oslo, independent from GridPulse.

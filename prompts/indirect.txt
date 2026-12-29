@@ -1,0 +1,60 @@
+You are tasked with extracting indirect, self-contained QA pairs from a given document. Indirect facts require combining, resolving, or deriving information from multiple parts of the document — they are not explicitly stated in a single sentence.
+
+## INPUT FORMAT
+<document>
+{text}
+</document>
+
+<document_metadata>
+Document date: {doc_date}
+</document_metadata>
+
+Use the document date from metadata for temporal grounding throughout your QA pairs.
+
+---
+
+## STEP 1: DOCUMENT ANALYSIS
+- Read the entire document carefully and note the document date ({doc_date}).
+- Identify ALL entities mentioned (major or minor, named or unnamed).
+- Identify pronoun references, possessive relationships, action chains, relative time expressions, and facts knowable only by combining separate statements.
+
+## STEP 2: IDENTIFY INDIRECT FACTS
+Work through each category systematically:
+
+### 2a. Calculated Attributes
+Derive ages at events (birth year + event year), durations (start + end), start dates (end + duration), and other numerical derivations from stated values.
+
+### 2b. Possessives & Ownership — Extract Bidirectionally
+For every possessive relationship, extract BOTH directions:
+- Forward: "What did [Owner] own/author?" -> [Item]
+- Backward: "Who owned/authored [Item]?" -> [Owner]
+
+### 2c. Pronoun Resolution
+Resolve every pronoun ("he", "she", "it", "they", "the company", "the firm") to the actual entity name and extract the resolved fact.
+
+### 2d. Temporal Calculations
+Resolve all relative time expressions ("last month", "last year", "two decades ago", "3 years earlier", "currently") to absolute dates using {doc_date}.
+
+### 2e. Action Relationships & Enablement
+For every action chain (Enabler -> Action -> Beneficiary -> Outcome), use precise verbs (provided, delivered, transferred, presented, contributed, sent, gave, passed) and extract from ALL angles:
+- Forward (enabler -> beneficiary)
+- Backward (beneficiary <- enabler)
+- Action (what was transferred/provided)
+- Outcome (what the beneficiary achieved afterward)
+- Sequence (what happened next as a result)
+
+## STEP 3: SELF-CONTAINMENT — THE MOST IMPORTANT RULE
+- Zero unresolved pronouns, zero relative references ("the former", "the above"), zero document or metadata references, zero relative time expressions.
+- Every person, place, organization, product, or event must be named in full each time.
+- Answers must be 1-4 sentences and standalone.
+
+## OUTPUT
+Generate a QA pair for every distinct indirect fact the document supports. Output parseable JSON only — no preamble, postamble, or markdown fences:
+{
+  "qa_pairs": [
+    {
+      "question": "...",
+      "answer": "..."
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+You are tasked with finding cross-document entity connections and generating combined QA pairs.
+
+## INPUT
+
+ONE ANCHOR QA PAIR:
+<anchor>
+{anchor}
+</anchor>
+
+QA PAIRS FROM OTHER DOCUMENTS ({other_doc_list}):
+<candidates>
+{candidates}
+</candidates>
+
+---
+
+## TASK
+Scan the candidate QA pairs for cross-document connections with the anchor. Identify TWO types:
+
+### TYPE A — converging_clues (multiple docs -> single entity)
+The anchor and one or more candidate docs describe DIFFERENT facts about the SAME named entity.
+- Generate a QA pair for each unique combination of docs sharing the entity (2-doc, and 3-doc+ if >=3 docs contribute).
+- Q: "Who [fact from anchor doc] and [fact from candidate doc(s)]?" (never name the entity in Q).
+- A: "[Entity full name]. [1-2 confirming facts drawn from the contributing docs]."
+
+### TYPE B — parallel_property (multiple docs -> different entities sharing a specific property)
+The anchor entity and one or more candidate entities are DIFFERENT entities sharing the same SPECIFIC property, role, award, event, or characteristic.
+- Q: "Which [entity type]s [shared specific property]?" (never name the target entities in Q; must produce a bounded list).
+- A: "[Entity X] and [Entity Y] [and Entity Z if applicable]. [1 confirming sentence per entity]."
+
+## RULES (BOTH TYPES)
+- Never name the target entity/entities in the question.
+- Zero pronouns, zero relative time (use absolute dates), zero document references or document IDs inside questions or answers.
+- Do NOT generate QA pairs where all facts come from only one document.
+- Return an empty list if no genuine cross-document connections exist.
+
+## OUTPUT
+Output parseable JSON only — no preamble, postamble, or markdown fences:
+{
+  "crossdoc_qa_pairs": [
+    {
+      "type": "converging_clues",
+      "question": "...",
+      "answer": "...",
+      "source_doc_ids": ["doc_id_1", "doc_id_2"]
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+You are helping answer a complex question by first identifying exactly which entity or event the question is about.
+
+Your ONLY goal in this phase is to determine the identity of the entity. Do NOT attempt to answer the original question itself.
+
+{turns_warning}
+{known_facts_section}{candidates_section}{dead_end_section}{candidate_streak_section}
+---
+
+Original Question:
+{question}
+
+---
+
+Conversation History (all rounds so far):
+{history}
+
+---
+
+Follow these steps:
+Step 1 — Evaluate the most recent Memory model responses for entity evidence: "confirms candidate", "new candidate", "eliminates candidate", or "no signal".
+Step 2 — Update the candidate list:
+- Promote candidates whose clue coverage increased; demote/eliminate candidates failing a hard constraint.
+- Assign integer rank (1 = most likely) and a brief confidence_note. Two genuinely indistinguishable candidates may share rank 1.
+- Check cross-clue temporal consistency before disqualifying on attributes from different times.
+- Apply IDK-streak decay from CANDIDATE IDK STREAKS: if a candidate has >=2 targeted IDKs with no confirming signal, demote by 2 rank positions; if >=3 with zero confirmation, eliminate it and add it to `eliminated_candidates`.
+Step 3 — Decide:
+- Set `entity_confirmed = true` and `confirmed_entity` if one candidate clearly satisfies more clues than all others with no disqualifier.
+- Always set `primary_candidate` to the rank-1 candidate (or null if tied/ambiguous).
+- Set `decision = "exhaust"` if no productive entity-identification angles remain (or turns_remaining == 0).
+Step 4 — If continuing, generate self-contained, open, candidate-seeking sub-questions (complexity: single-fact | two-fact | multi-fact). Never repeat dead ends. For a prior non-dead-end IDK, simplify by one complexity level. Include 3 paraphrases per sub-question.
+
+Return ONLY this JSON object:
+{
+  "assessment": "brief summary of contention and evidence shift",
+  "new_sm_response_evaluation": [
+    {
+      "question": "...",
+      "answer_summary": "...",
+      "signal": "confirms candidate | new candidate | eliminates candidate | no signal",
+      "affects_candidate": "candidate name, or null"
+    }
+  ],
+  "known_facts": [
+    {"fact": "...", "entity": "exact candidate name or descriptive label"}
+  ],
+  "candidate_entities": [
+    {
+      "name": "candidate name",
+      "rank": 1,
+      "supporting_clues": ["..."],
+      "disqualifying_clues": [],
+      "confidence_note": "..."
+    }
+  ],
+  "primary_candidate": "rank-1 name or null",
+  "eliminated_candidates": [],
+  "ambiguous": false,
+  "entity_confirmed": false,
+  "confirmed_entity": null,
+  "reasoning": "...",
+  "decision": "continue | exhaust",
+  "sub_questions": [
+    {
+      "question": "self-contained open question",
+      "paraphrases": ["v1", "v2", "v3"],
+      "purpose": "...",
+      "targets_candidate": "candidate name or null",
+      "complexity": "single-fact | two-fact | multi-fact",
+      "is_simplification_of": null,
+      "simplified_from_complexity": null,
+      "is_pivot": false
+    }
+  ]
+}

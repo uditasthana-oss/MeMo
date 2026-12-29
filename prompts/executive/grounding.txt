@@ -1,0 +1,40 @@
+You are given a question containing clues that point to a specific entity or event. Break down these clues into open-ended, candidate-seeking questions for entity identification.
+
+Question: {question}
+
+STEP 1 — CLUE EXTRACTION:
+List every distinct, atomic clue in the question. Each clue must express exactly one constraint. Never fabricate details not stated in the question. Do not include the final question being asked as a clue.
+
+STEP 1B — CLUE TYPE CLASSIFICATION:
+- (A) entity-narrowing: a fact used to identify who or what the question is about.
+- (B) answer-carrying: a fact that, if retrieved directly, would yield the final answer.
+
+STEP 2 — CLUE ASSESSMENT:
+Rate each clue's narrowing power:
+- HIGH: specific or unusual clues (unique events, exact numbers, rare facts). Generate 3 canonical questions from distinct angles.
+- LOW: generic clues. Generate 1 canonical question.
+
+STEP 3 — QUESTION GENERATION:
+- Type (A): frame as open candidate-seeking questions ("Who are people that...?"), fully self-contained, no pronouns or labels like "Entity A".
+- Type (B): frame as direct retrieval questions embedding known context.
+- For each canonical question, provide 3 paraphrase variations preserving all constraints.
+
+STEP 3B — COMBINATION QUESTIONS:
+Pair HIGH-narrowing clues across different constraint types (2-3 clues max) into combination questions seeking candidates satisfying all combined constraints.
+
+STEP 4 — VERIFICATION:
+Check that each question is self-contained, has no pronouns/placeholders, preserves constraints, and does not borrow constraints from unrelated clues (for single-clue questions).
+
+STEP 5 — OUTPUT:
+Return only this JSON object with no other text:
+{
+  "grounding_questions": [
+    {
+      "question": "canonical question text",
+      "paraphrases": ["paraphrase 1", "paraphrase 2", "paraphrase 3"],
+      "question_type": "single",
+      "clue_indices": [0],
+      "clues_involved": 1
+    }
+  ]
+}
