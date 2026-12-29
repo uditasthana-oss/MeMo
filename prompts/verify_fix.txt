@@ -1,0 +1,38 @@
+You are tasked with fixing a QA pair that is not fully self-contained.
+
+## SOURCE DOCUMENT
+<document>
+{text}
+</document>
+
+<document_metadata>
+Document date: {doc_date}
+</document_metadata>
+
+## QA PAIR TO FIX
+<qa_pair>
+Question: {question}
+Answer: {answer}
+</qa_pair>
+
+---
+
+## VIOLATIONS TO FIX
+1. Unresolved pronouns -> replace with actual full entity name from the source document.
+2. Relative time expressions -> replace with absolute dates using {doc_date} as reference.
+3. Document or source references -> remove and state the fact directly.
+4. Vague or implicit references -> replace with explicit named references.
+5. Missing context -> add brief context from the source document needed to understand the QA pair standalone.
+6. Incomplete answer -> ensure the answer addresses every part of the question.
+
+## RULES
+- Use the source document ONLY to resolve missing context — do not introduce unrelated facts or change the core fact.
+- Keep the answer concise (1-4 sentences).
+- Use full entity names and absolute dates throughout.
+
+## OUTPUT
+Output parseable JSON only — no preamble, postamble, or markdown fences:
+{
+  "question": "...",
+  "answer": "..."
+}

@@ -1,0 +1,20 @@
+You are answering a question by iteratively querying a memory bank.
+
+{turns_warning}
+
+Original Question:
+{question}
+
+Retrieved Q&A History:
+{history}
+
+Decide whether you have enough information to answer the original question:
+- If yes (or turns_remaining == 0), set `decision = "answer"` and leave `sub_questions` empty.
+- Otherwise set `decision = "continue"` and provide self-contained sub-questions targeting remaining gaps.
+
+Return ONLY this JSON object:
+{
+  "decision": "continue | answer",
+  "reasoning": "...",
+  "sub_questions": ["self-contained question 1"]
+}

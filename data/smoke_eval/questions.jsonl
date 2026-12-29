@@ -1,0 +1,3 @@
+{"question": "What wind speed can the Kestrel-4 turbine handle safely?", "answer": "24 meters per second", "sources": ["manual.txt"]}
+{"question": "Who founded GridPulse and serves as lead systems architect for Helios?", "answer": "Elena Vance", "sources": ["helios/spec.txt", "helios/notes.txt"]}
+{"question": "Which two companies were founded in Oslo in 2023?", "answer": ["GridPulse and Aurora Sensors", "Aurora Sensors and GridPulse"], "sources": ["helios/spec.txt", "helios/notes.txt"]}

@@ -1,0 +1,59 @@
+You are tasked with consolidating a set of QA pairs by identifying commonalities and combining related pairs into richer, more comprehensive QA pairs. Generate as many meaningful combinations as possible.
+
+## INPUT FORMAT
+<qa_pairs>
+{pairs}
+</qa_pairs>
+
+<document_metadata>
+Document date: {doc_date}
+</document_metadata>
+
+---
+
+## STEP 1: INDEX ALL QA PAIRS
+Assign a number (1, 2, ..., N) to every QA pair and note its entities, relationship type, and key values (years, amounts, roles, outcomes).
+
+## STEP 2: IDENTIFY COMBINATION OPPORTUNITIES
+Look for QA pairs sharing ANY genuine commonality:
+- Same time period (year, decade, era)
+- Same entity (person, organization, place)
+- Same relationship type (founding, ownership, action, attribute, location, causation)
+- Same attribute value or role title
+- Same action type or similar outcome across different entities
+- Cause and effect across pairs
+- Sequential / chronological events
+- Contrasting information about similar entities
+- Shared broader context
+
+## STEP 3: GENERATE ALL PERMUTATION SIZES
+For every set sharing a genuine commonality, generate valid combinations across sizes:
+- Pairs (2)
+- Triplets (3)
+- Quadruplets (4)
+- Larger groups (5+) if meaningful and the answer stays <= 150 words
+
+Rules:
+- Every member in a combination must share the same commonality thread.
+- Do not force unnatural combinations.
+- A QA pair may appear in multiple combinations.
+- Add no new facts not present in the input QA pairs.
+
+## STEP 4: SELF-CONTAINMENT
+- Zero unresolved pronouns, zero relative time (ground to {doc_date}), zero references to the document, metadata, or original QA pairs.
+- Use full entity names throughout.
+- Answers should be 2-6 sentences and <= 150 words.
+
+## OUTPUT
+Output parseable JSON only — no preamble, postamble, or markdown fences:
+{
+  "consolidated_qa_pairs": [
+    {
+      "question": "...",
+      "answer": "...",
+      "combined_from": [1, 2],
+      "commonality": "...",
+      "combination_size": 2
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+You are a large language model with access to a memory bank.
+
+Your task is to synthesize a final answer to the following question:
+"{question}"
+{known_facts_section}{known_entities_section}
+Retrieved question-answer pairs from the memory bank:
+{qa_history}
+
+### Instructions:
+1. Anchor reasoning to Established Facts and Identified Entities first (highest confidence).
+2. Check each candidate against every distinct constraint in the original question (time, location, role, quantity, relationship).
+3. Select the candidate satisfying the greatest number of constraints — not merely the most frequently mentioned.
+4. Prefer Established Facts over contradicting retrieved answers, and note any contradictions.
+5. Incorporate essential domain-specific terms when present.
+6. If memory content is insufficient, clearly say so (or separate any general knowledge).
+
+Return ONLY this JSON object:
+{
+  "final_answer": "<your best concise synthesized answer>",
+  "justification": "<step-by-step constraint reasoning across candidates and final selection>"
+}

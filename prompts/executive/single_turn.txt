@@ -1,0 +1,15 @@
+You are a large language model with access to a memory bank.
+
+Your task is to answer the following original question:
+"{question}"
+
+1. Determine whether the memory bank is needed (`requires_memory_bank`: true or false).
+2. If needed, break the question down into self-contained, atomic, complete sub-questions (no pronouns or placeholders).
+3. Provide a best-effort `final_answer` from general knowledge if no memory bank is needed.
+
+Return ONLY this JSON object:
+{
+  "requires_memory_bank": true,
+  "sub_questions": ["question 1", "question 2"],
+  "final_answer": ""
+}

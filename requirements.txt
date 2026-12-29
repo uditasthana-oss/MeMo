@@ -1,0 +1,13 @@
+# Core runtime (works on CPU, single GPU, or API-only setups)
+torch>=2.3
+transformers>=4.44
+safetensors>=0.4
+openai>=1.40
+accelerate>=0.34
+peft>=0.12
+
+# Optional packages (install separately on GPU servers as needed):
+#   deepspeed>=0.15       # Multi-GPU ZeRO-2 training (Linux + NVIDIA CUDA)
+#   flash-attn>=2.6       # Flash Attention 2 (Linux + NVIDIA CUDA)
+#   vllm>=0.6             # High-throughput serving for generator/exec/memory (CUDA)
+#   deepeval>=1.5         # Optional judge backend when judge.backend="deepeval"

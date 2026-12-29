@@ -1,0 +1,23 @@
+You are tasked with evaluating whether a QA pair is fully self-contained.
+
+## INPUT
+<qa_pair>
+Question: {question}
+Answer: {answer}
+</qa_pair>
+
+---
+
+## CHECK FOR ALL SELF-CONTAINMENT VIOLATIONS
+A single violation means `is_self_contained: false`.
+
+1. Unresolved Pronouns: "he", "she", "it", "they", "the company", "the organization", "the team", "the firm", "the group" without explicit antecedents inside the QA pair.
+2. Relative Time Expressions: "recently", "last year", "last month", "currently", "at the time", "formerly", "soon after", "a few years later", "now", "today".
+3. Document or Source References: "the document states", "according to the article", "as mentioned", "the report says", "the author notes", "as described above".
+4. Vague or Implicit References: "the former", "the latter", "the above", "the following", "this event", "the incident", "the deal", "the agreement" without naming it.
+5. Missing Context for Understanding: Names or events that cannot be understood standalone without external context.
+6. Incomplete Answer: Answer does not address every part of the question.
+
+## OUTPUT
+Output parseable JSON only — no preamble, postamble, or markdown fences:
+{"is_self_contained": true}

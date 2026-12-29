@@ -1,0 +1,8 @@
+title: Helios Project Spec
+author: Elena Vance
+date: 2025-03-15
+
+Helios is an experimental solar microgrid launched by Northstar Energy in March 2025.
+Elena Vance serves as the lead systems architect for Helios.
+In 2023, Elena Vance previously founded a battery analytics firm called GridPulse in Oslo.
+She transferred GridPulse's thermal modeling dataset to Northstar Energy in January 2025, enabling Helios to pass cold-weather reliability certification.

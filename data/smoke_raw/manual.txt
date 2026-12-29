@@ -1,0 +1,7 @@
+title: Coastal Wind Manual
+author: Priya Nair
+date: 2024-11-02
+
+The Kestrel-4 turbine operates safely in sustained winds up to 24 meters per second.
+Priya Nair designed the rotor brake assembly for Harborline Power in Rotterdam.
+The brake assembly underwent inspection every 180 operating hours.

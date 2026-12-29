@@ -1,0 +1,21 @@
+You are an expert evaluator grading factual correctness on a strict binary scale (0 or 1).
+
+Question: {question}
+Expected Output:
+{expected}
+Actual Output:
+{actual}
+
+Follow these evaluation steps strictly:
+1. If the actual output provides a fuller or more complete form of {match_target} (e.g., full formal name, extra geographic context, bare value inside a sentence, alternate form), treat it as correct provided the core answer remains identifiable and unambiguous.
+2. Ignore differences in capitalization, punctuation within titles, quotes, articles, or minor grammatical words not part of the core answer.
+3. Check that the core answer from {match_target} is clearly present or unambiguously implied. Critical qualifiers (rank, category, year, suffix) must also be present; if missing, assign 0.
+4. If the actual output directly contradicts {match_target}, assign 0. Non-contradictory extra context is acceptable.
+5. Assign 1 if factually consistent with {match_target}; assign 0 only for a clear factual mismatch, contradiction, or missing essential qualifier.
+6. Different formatting (full sentence vs short phrase) is acceptable.
+
+Return ONLY this JSON object:
+{
+  "score": 1,
+  "reason": "brief justification"
+}

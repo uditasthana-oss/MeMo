@@ -1,0 +1,54 @@
+You are tasked with extracting high-quality, self-contained QA pairs from a given document.
+
+## INPUT FORMAT
+<document>
+{text}
+</document>
+
+<document_metadata>
+Document date: {doc_date}
+</document_metadata>
+
+Use the document date from metadata for temporal grounding throughout your QA pairs.
+
+---
+
+## STEP 1: DOCUMENT ANALYSIS
+- Read the entire document carefully.
+- Note the document date — use it as your reference point for all temporal grounding.
+- Identify ALL entities mentioned — major or minor, named or unnamed (people, organizations, places, dates, numbers, products, roles, events, concepts specific to the document).
+- Note important facts, claims, and relationships.
+- Map out the temporal structure (when events occurred).
+
+## STEP 2: IDENTIFY INDIVIDUAL DIRECT FACTS
+Direct facts are explicitly and clearly stated in the document. Extract every piece of information, no matter how minor:
+- Facts about major AND minor entities (even if mentioned only once or briefly)
+- Individual claims or statements, single cause-and-effect relationships
+- Specific numerical data or measurements
+- Individual attributions, roles, titles, positions, dates, locations, or figures
+
+Skip generic background knowledge, boilerplate/filler, redundant restatements, or overly vague facts.
+
+## STEP 3: SELF-CONTAINMENT — THE MOST IMPORTANT RULE
+Every QA pair must be fully understandable on its own, without access to the original document, any other QA pair, or external context:
+- Never use unresolved pronouns ("he", "she", "it", "they", "the company", "the organization", "the team"). Always use full entity names.
+- Never use relative references ("the former", "the latter", "the above", "the following").
+- Never reference the document or metadata ("the document states", "according to the article", "as mentioned", "the author says", document date/title/source).
+- Never use relative time ("last year", "recently", "currently", "formerly", "at the time"). Convert to absolute dates using {doc_date}.
+- Include all context needed so someone who has never seen the document fully understands both question and answer.
+
+## STEP 4: CRAFT SIMPLE, FOCUSED QUESTIONS AND CONCISE ANSWERS
+- Each question asks about one specific direct fact, clearly and directly, with full names.
+- Each answer is 1-4 sentences, directly addressing the question, using full entity names and absolute dates.
+- No two QA pairs cover the same fact. Do not limit yourself — extract every distinct relevant direct fact.
+
+## OUTPUT
+Output parseable JSON only — no preamble, postamble, or markdown fences:
+{
+  "qa_pairs": [
+    {
+      "question": "...",
+      "answer": "..."
+    }
+  ]
+}
